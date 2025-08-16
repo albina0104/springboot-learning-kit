@@ -45,6 +45,7 @@ dependencies {
 	def junitPlatformVersion = '1.11.4'
 	def openApiSpringDocsVersion = '2.8.6'
 	def testContainerRabbitMQVersion = '1.21.2'
+	def jakartaMailVersion = '2.0.1'
 
 	implementation "org.springframework.boot:spring-boot-starter-activemq:${springBootVersion}"
 	implementation "org.springframework.boot:spring-boot-starter-amqp:${springBootVersion}"
@@ -62,6 +63,8 @@ dependencies {
 	implementation "io.micrometer:micrometer-registry-prometheus:${prometheusVersion}"
 	implementation "org.liquibase:liquibase-core:${liquibaseVersion}"
 	implementation "org.postgresql:postgresql:${postgresVersion}"
+
+	implementation "com.sun.mail:jakarta.mail:${jakartaMailVersion}"
 
 	// Lombok
 	compileOnly "org.projectlombok:lombok:${lombokVersion}"
