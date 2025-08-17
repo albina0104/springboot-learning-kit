@@ -5,6 +5,8 @@ import com.springboot.learning.kit.dto.request.CustomerAddressRequest;
 import com.springboot.learning.kit.dto.request.CustomerDetailsRequest;
 import com.springboot.learning.kit.dto.request.OrderItemRequest;
 import com.springboot.learning.kit.dto.request.OrderRequest;
+import com.springboot.learning.kit.dto.response.OrderItemStatusResponse;
+import com.springboot.learning.kit.dto.response.OrderStatusResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
@@ -79,6 +81,25 @@ public class OrderTransformer {
                         .pricePerUnit(itemRequest.getPricePerUnit())
                         .build())
                 .toList();
+    }
+
+    public OrderStatusResponse transformOrderToResponse(Order order, List<OrderItem> orderItems) {
+        List<OrderItemStatusResponse> orderItemResponseList = orderItems.stream()
+                .map(this::transformOrderItemToResponse)
+                .toList();
+        return OrderStatusResponse.builder()
+                .orderId(order.getUuid())
+                .orderType(order.getOrderType().name())
+                .items(orderItemResponseList)
+                .build();
+    }
+
+    public OrderItemStatusResponse transformOrderItemToResponse(OrderItem orderItem) {
+        return OrderItemStatusResponse.builder()
+                .productId(orderItem.getProductId())
+                .quantity(orderItem.getQuantity())
+                .status(orderItem.getStatus())
+                .build();
     }
 
 }
